@@ -1,5 +1,7 @@
 # Proje kuralları — lowvolume
 
+Genel kurallar: @CLAUDE-RULES.md (ortak kopya, elle düzenleme; bu dosya yalnız sapmaları ve projeye özel kuralları yazar).
+
 ## Genel
 - Dil: doküman Türkçe; README İngilizce + Türkçe (README.md / README.tr.md, senkron). Kodda İngilizce tanımlayıcı + Türkçe yorum serbest.
 - Klasör ve dosya adları İngilizce, küçük harf, kebab-case.
