@@ -3,8 +3,6 @@
 Ortak kurallar `CLAUDE-RULES.md`'de (GitHub'dan indirenler ve diğer ajanlar için; Claude aynı kuralları global `CLAUDE.md`'den alır). Bu dosya yalnız sapmaları ve projeye özel kuralları yazar.
 Modül kuralları: @docs/rules/rust.md
 
-> Ortak kurallar: `~/.claude/CLAUDE.md` §2–2a (Claude dışı araçlar da okusun). Bu dosya yalnız sapmaları ve projeye özel kuralları içerir.
-
 ## Genel
 - Tek doğruluk kaynağı: `docs/spec.md`. Spekten sapan karar → önce ADR, sonra spek güncellemesi.
 - Geri dönüşü pahalı kararlar → `docs/decisions/ADR-XXXX-<konu>.md`.
