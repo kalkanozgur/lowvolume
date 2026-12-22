@@ -1,8 +1,8 @@
 # HANDOFF — lowvolume
-**Güncelleme:** 2026-11-22 · **Güncelleyen:** Claude Code
+**Güncelleme:** 2026-12-22 · **Güncelleyen:** Claude Code
 
 ## Durum (1-2 cümle)
-v0.1.0 yayında (M1 + M2). M3 tamam ve LowMonitor v1.2.0 ile yayında (kalkanozgur/lowmonitor PR #82, #83, ADR-0039); kullanıcı fiziksel tekerlek + "Ses ▸" menüsünü doğruladı. Sıradaki iş M4 sağlamlaştırma.
+v0.1.0 yayında (M1 + M2). M3 tamam ve LowMonitor v1.2.0 ile yayında (kalkanozgur/lowmonitor PR #82, #83, ADR-0039); kullanıcı fiziksel tekerlek + "Ses ▸" menüsünü doğruladı. Hook yükü azaltıldı (ADR-0002, yayınlanmadı; elle test + tag bekliyor). Sıradaki iş M4 sağlamlaştırma.
 
 ## Son yapılanlar
 - Repo: https://github.com/kalkanozgur/lowvolume (public), tag `v0.1.0`

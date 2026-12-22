@@ -14,7 +14,7 @@
 - Yasak: tokio/async runtime, WMI, .NET, WebView, `tray-icon`/`winit`.
 - `cargo fmt` + `cargo clippy -- -D warnings` temiz olmadan push yok.
 - `unsafe` blokları minimum; her birinin üstünde `// SAFETY:` yorumu.
-- Hook callback'i blok işlem yapmaz (WindowFromPoint + sınıf kontrolü + kanala gönderim dışında iş yok).
+- Hook callback'i blok işlem yapmaz (WindowFromPoint + sınıf kontrolü + kanala / kendi thread'ine gönderim dışında iş yok).
 - Performans bütçesi: idle CPU %0, çalışma kümesi < 3 MB (standalone). Aşan değişiklik ölçümle gelir.
 
 ## Lib API kararlılığı

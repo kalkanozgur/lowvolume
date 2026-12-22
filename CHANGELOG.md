@@ -2,6 +2,8 @@
 Format: Keep a Changelog. Sürümleme: CLAUDE.md > Sürümleme.
 
 ## [Unreleased]
+### Değişti
+- Fare taskbar dışında hareket ederken hook kaldırılıyor, imleç 50 ms'de bir yoklanıyor: hook thread'i 1000 Hz farede 32,6 → 1,7 ms/s, 125 Hz'de 5,8 → 1,8 ms/s. Taskbar'a girişten sonraki ilk ~50 ms'de tekerlek yakalanmayabilir (ADR-0002)
 
 ## [0.1.1] - 2026-11-22
 ### Düzeltildi
