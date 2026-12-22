@@ -1,10 +1,11 @@
-# lowvolume — Spec (rev 2, 2026-11-22)
+# lowvolume — Spec (rev 3, 2026-12-22)
 
 Taskbar üzerinde mouse tekerleği ile sistem ses seviyesi kontrolü. Volumouse (NirSoft) çekirdek davranışının LowMonitor ailesine uygun, çok düşük kaynaklı Rust karşılığı.
 
 - **Durum:** Tasarım
 - **Aile:** LowMonitor — ayrı repo; lowmon-tray içinde süreç içi veya standalone exe
 - **Hedef OS:** Windows 10/11 x64
+- rev 2 → rev 3: hook yalnız gerektiğinde kurulu, [ADR-0002](decisions/ADR-0002-hook-only-when-needed.md)
 - rev 1 (ilk taslak) → rev 2 farkları: [ADR-0001](decisions/ADR-0001-project-kickoff.md)
 
 ## 1. Hedefler / Hedef dışı
@@ -20,7 +21,7 @@ Taskbar üzerinde mouse tekerleği ile sistem ses seviyesi kontrolü. Volumouse 
 ## 2. Mimari
 ```
 lowvolume (lib)
-├─ hook thread   : WH_MOUSE_LL + mesaj döngüsü + rehook timer (yalnız bu)
+├─ hook thread   : WH_MOUSE_LL + mesaj döngüsü + rehook timer / imleç yoklama
 └─ worker thread : kanaldan delta → biriktir → SendInput(VK_VOLUME_*)
 
 lowvolume.exe (bin, standalone) : lib + gizli pencere + tray
@@ -34,10 +35,11 @@ lowmon-tray (lowmonitor)        : lib'i git bağımlılığıyla süreç içi ba
 
 ## 3. Hook
 - `SetWindowsHookExW(WH_MOUSE_LL, proc, hmod, 0)` ayrı thread'de.
+- Fare duruyorken veya imleç taskbar üstündeyken kurulu. Taskbar dışında olay → hook kalkar, imleç 50 ms'de bir yoklanır; taskbar'a girince veya ~1 sn durunca geri kurulur (ADR-0002).
 - Yalnız `WM_MOUSEWHEEL` (`WM_MOUSEHWHEEL` geçer).
 - `MSLLHOOKSTRUCT`: `pt`; delta = `(mouseData >> 16) as i16`; `ignore_injected` ise `LLMHF_INJECTED` atlanır (Logitech/Synergy/RDP için kapatılabilir).
 - Taskbar değil → `CallNextHookEx`. Taskbar → delta kanala, `LRESULT(1)`.
-- Callback'te yalnız: `WindowFromPoint`, `GetAncestor(GA_ROOT)`, `GetClassNameW`, kanal gönderimi. Panic yok.
+- Callback'te yalnız: `WindowFromPoint`, `GetAncestor(GA_ROOT)`, `GetClassNameW` (harekette en çok 50 ms'de bir), kanal gönderimi, kendi thread'ine `PostThreadMessage`. Panic yok.
 - Zaman aşımı: `LowLevelHooksTimeout` (~300 ms) aşılırsa Windows hook'u sessizce düşürür; tespit API'si yok → `rehook_interval_s` (varsayılan 60) ile periyodik unhook + yeniden kurulum.
 - DPI: hook thread'i `SetThreadDpiAwarenessContext(PER_MONITOR_AWARE_V2)` çağırır; `pt` fiziksel koordinat, `WindowFromPoint` ile tutarlı. Süreç manifest'ine bağımlı değil (lowmon-tray için ek iş yok).
 
