@@ -15,6 +15,14 @@ v0.1.0 yayında (M1 + M2). M3 tamam ve LowMonitor v1.2.0 ile yayında (kalkanozg
 - Standalone kapandıktan sonra lowmon tray yalnız "Ayarı yeniden yükle" ile devralır
 - İlk lowmon canlı testinde tekerlek bir kez tepkisiz kaldı, tekrarlanamadı
 
+## Yapılacaklar
+> Bilgisayardan o an yapılabilecek proje işleri. Kullanıcının sonra yapacağı işler → Todoist (`todoist-add`). Proje kökünde `TODO.md` yok.
+
+### Fikirler
+- Orta tık = mute
+- Başlat menüsü / tray taşma alanı üstünde de çalışma
+- Kod imzası (AV yanlış pozitifleri)
+
 ## Sıradaki adımlar (sırayla)
 1. Elle test: standalone menü, explorer restart, ikincil monitör
 2. M4: UAC/yükseltilmiş pencere, Win10, DPI, taskbar konumları
